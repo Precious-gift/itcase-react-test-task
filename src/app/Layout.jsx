@@ -32,7 +32,7 @@ export function Layout() {
             Каталог
           </NavLink>
           <NavLink to="/cart" end>
-            Корзина · {label}
+            <span key={label}>{`Корзина · ${label}`}</span>
           </NavLink>
         </nav>
       </header>

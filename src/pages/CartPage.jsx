@@ -120,7 +120,7 @@ export function CartPage() {
               {cart.cart.promo && (
                 <div className={styles.summaryRow}>
                   <dt>Скидка</dt>
-                  <dd>−{formatMoney(summary.discount)}</dd>
+                  <dd>{`−${formatMoney(summary.discount)}`}</dd>
                 </div>
               )}
               <div className={`${styles.summaryRow} ${styles.payable}`}>
