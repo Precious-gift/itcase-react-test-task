@@ -1,0 +1,6 @@
+dist/
+coverage/
+package-lock.json
+src/services/api.js
+docs/AI_PROMPTS.md
+docs/baseline/

@@ -1,0 +1,46 @@
+.nav,
+.main {
+  max-width: calc(1200px + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--layout-gap);
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding-block: var(--space-2);
+}
+.nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.main {
+  padding-block: var(--space-6) var(--space-8);
+}
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--gutter);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2);
+  background: var(--surface);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
