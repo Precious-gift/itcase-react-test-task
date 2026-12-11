@@ -1763,3 +1763,70 @@ For developer defense notes, identify the important source files and business lo
 \
 Stop after Stage 05 and wait for approval before Stage 06 — Developer Review.
 ~~~~
+
+## S06 — DEV-001 browser translation runtime error
+
+The developer discovered, reported and personally verified the defect fix. Codex assisted with investigation, implementation and verification. Associated commit: `fix: stabilize translated product variant controls`. [DEV-001 verification](TEST_REPORT.md#stage-06--dev-001-browser-translation)
+
+Exact user message:
+
+~~~~text
+# Stage 06 — DEV-001: Browser Translation Runtime Error
+
+During personal developer review, the developer discovered a runtime error when changing a product colour while Chrome's automatic translation was enabled from Russian to English.
+
+
+
+Error:
+
+
+
+Uncaught NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.
+
+
+
+The stack trace identifies a span inside a button within VariantPicker.jsx, rendered by ProductPage.jsx.
+
+
+
+The developer confirmed that the error does not occur when the application remains in its original Russian language.
+
+## Tasks
+
+1. Read AGENTS.md and the relevant project specifications.
+2. Archive this exact prompt in docs/AI_PROMPTS.md.
+3. Inspect VariantPicker.jsx, ProductPage.jsx and related rendering logic.
+4. Investigate how Chrome Translate's DOM modifications interact with React reconciliation.
+5. Identify the exact vulnerable rendering pattern where possible.
+6. Implement the smallest maintainable fix that makes the affected rendering resilient to browser translation.
+7. Inspect similar rendering patterns elsewhere and report any related risks.
+8. Preserve the existing UI, accessibility, business logic and architecture.
+9. Add an appropriate regression test, simulating external DOM modifications if necessary.
+10. Run linting, automated tests and the production build.
+11. Attempt visible Chrome verification with translation enabled and disabled. Explicitly report any verification that cannot be performed.
+12. Document DEV-001, its cause, fix and verification evidence.
+
+Do not disable browser translation globally, suppress the exception, monkey-patch DOM methods or introduce unnecessary dependencies.
+
+
+
+Record the defect as discovered by the developer and the investigation and implementation as AI-assisted.
+
+
+
+Do not modify unrelated features, update dependencies, create commits or push changes.
+
+
+
+Return a concise report explaining:
+
+- Root cause and supporting evidence.
+- Before-and-after code.
+- Why the fix works.
+- Files modified.
+- Regression test results.
+- Remaining limitations.
+- Manual verification steps for the developer.
+
+Stop and wait for developer review.
+~~~~

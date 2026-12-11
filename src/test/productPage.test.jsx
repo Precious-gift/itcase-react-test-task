@@ -19,6 +19,59 @@ function HistoryControls() {
   );
 }
 
+function translateButtonText(button, translations) {
+  const walker = document.createTreeWalker(button, window.NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  // Model an external translator replacing text nodes with translated elements.
+  for (const node of nodes) {
+    const translation = translations[node.textContent];
+    if (translation !== undefined) {
+      const replacement = document.createElement("font");
+      replacement.textContent = translation;
+      node.replaceWith(replacement);
+    }
+  }
+}
+
+it("changes colour and size after browser translation replaces button text", async () => {
+  renderApp({
+    entries: ["/products/2?color=1&size=3"],
+    controls: <HistoryControls />,
+  });
+  const yellow = await screen.findByRole("button", { name: "желтый" });
+  const blue = screen.getByRole("button", { name: "синий" });
+  const medium = screen.getByRole("button", { name: "M" });
+  const small = screen.getByRole("button", { name: "S" });
+  translateButtonText(yellow, { желтый: "Yellow" });
+  translateButtonText(blue, { синий: "Blue" });
+  translateButtonText(medium, { M: "M" });
+  translateButtonText(small, { S: "S" });
+  expect(screen.getByRole("button", { name: "Blue" })).toBe(blue);
+
+  fireEvent.click(blue);
+  expect(screen.getByRole("button", { name: "Blue" })).toBe(blue);
+  expect(blue.getAttribute("aria-pressed")).toBe("true");
+  expect(yellow.getAttribute("aria-pressed")).toBe("false");
+  expect(medium.disabled).toBe(true);
+  expect(medium.getAttribute("aria-pressed")).toBe("false");
+  expect(screen.getByLabelText("Текущий URL").textContent).toBe("?color=2");
+  expect(screen.getByRole("button", { name: "В корзину" }).disabled).toBe(true);
+
+  fireEvent.click(small);
+  fireEvent.click(yellow);
+  expect(screen.getByRole("button", { name: "Yellow" })).toBe(yellow);
+  expect(yellow.getAttribute("aria-pressed")).toBe("true");
+  expect(small.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByLabelText("Текущий URL").textContent).toBe(
+    "?color=1&size=2",
+  );
+  expect(screen.getByRole("button", { name: "В корзину" }).disabled).toBe(
+    false,
+  );
+});
+
 it("restores variants, switches images, and reads back/forward history", async () => {
   renderApp({
     entries: ["/products/2?color=1&size=3&ref=catalogue"],

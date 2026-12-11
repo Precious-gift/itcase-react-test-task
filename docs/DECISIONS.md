@@ -50,3 +50,7 @@ The user formally approved both stages in the [Stage 05 prompt](AI_PROMPTS.md#s0
 - A companion Redux state tracks recovery and storage failures. Cart lines and the applied promo remain the persisted payload. The shared layout provides a single calculated summary to its cart route.
 - Git checks text out with LF line endings to preserve the API's baseline bytes across platforms and match Prettier. The root commit identifies Codex as the implementation author.
 - Kept the approved pins and recorded the audit's candidate updates for review. The tested app uses declarative client routes and static internal destinations. Development and preview bind to loopback, and tests run in CLI mode. See the [audit evidence](TEST_REPORT.md#stage-05-runtime-and-audit).
+
+## Stage 06 — DEV-001
+
+The developer discovered the colour-switch crash in translated Chrome. Codex assisted with diagnosis, the markup fix and verification. The colour label is now wrapped in a span, and size labels use a span when available and retain the strike-through element when unavailable. React can insert the selected checkmark against a button child element even if Chrome replaces text inside it. The fix keeps translation available and preserves the existing UI, accessibility and state model. [Defect and verification evidence](TEST_REPORT.md#stage-06--dev-001-browser-translation)

@@ -8,6 +8,9 @@ export function VariantPicker({ colors, sizes, color, size, onColor, onSize }) {
         <div className={styles.options}>
           {colors.map((item) => {
             const selected = item.id === color?.id;
+            const label = item.sizes.length
+              ? item.name
+              : `${item.name} · Нет в наличии`;
             return (
               <button
                 key={item.id}
@@ -16,8 +19,7 @@ export function VariantPicker({ colors, sizes, color, size, onColor, onSize }) {
                 onClick={() => onColor(item)}
               >
                 {selected && <span aria-hidden="true">✓ </span>}
-                {item.name}
-                {item.sizes.length === 0 && " · Нет в наличии"}
+                <span>{label}</span>
               </button>
             );
           })}
@@ -39,7 +41,7 @@ export function VariantPicker({ colors, sizes, color, size, onColor, onSize }) {
                 onClick={() => onSize(item.id)}
               >
                 {selected && <span aria-hidden="true">✓ </span>}
-                {available ? item.name : <s>{item.name}</s>}
+                {available ? <span>{item.name}</span> : <s>{item.name}</s>}
               </button>
             );
           })}
