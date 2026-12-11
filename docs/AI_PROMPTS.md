@@ -2074,3 +2074,55 @@ Prioritize execution over narration. Avoid lengthy intermediate summaries. Do no
 \
 If a genuine blocker prevents completion, report it immediately. Otherwise, complete the entire remediation and verification pass autonomously.
 ~~~~
+## S08 — Final Submission
+
+Agent: OpenAI Codex. The developer personally completed and approved final verification. Codex recorded submission approval, checked repository integrity, and prepared the final documentation and push. The associated documentation commit is the Stage 08 commit.
+
+~~~~text
+# Stage 08 — Final Submission
+
+Stages 00–07 are formally approved. The developer has personally completed all final verification checks successfully.
+
+
+
+The application is ready for submission.
+
+
+
+Complete the following tasks:
+
+1. Record the developer's final verification approval and archive this exact prompt.
+2. Update the implementation plan and test report to reflect submission readiness.
+3. Verify that the README contains accurate setup instructions, implemented features and AI attribution.
+4. Verify that the initial AI-generated commit and subsequent commits remain intact.
+5. Confirm that no secrets, unnecessary files or generated build artifacts are tracked.
+6. Confirm the original API and starter repository remain unchanged.
+7. Commit the final documentation updates separately.
+8. Verify that the Git remote points to:\
+   [https://github.com/Precious-gift/itcase-react-test-task.git](https://github.com/Precious-gift/itcase-react-test-task.git)
+9. Push the main branch using git push -u origin main.
+10. Verify that the remote branch matches the local HEAD and the working tree is clean.
+
+You are explicitly authorized to push to the specified repository.
+
+
+
+Do not modify application code, update dependencies, rewrite Git history or repeat the comprehensive QA process.
+
+
+
+Do not deploy the application or create a pull request against the employer's repository.
+
+
+
+Return only:
+
+- Push status.
+- Final commit hash.
+- Repository URL.
+- Working-tree status.
+- Submission readiness.
+- Any genuine blockers.
+
+Keep execution and reporting concise.
+~~~~
