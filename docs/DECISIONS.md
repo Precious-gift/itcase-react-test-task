@@ -54,3 +54,11 @@ The user formally approved both stages in the [Stage 05 prompt](AI_PROMPTS.md#s0
 ## Stage 06 — DEV-001
 
 The developer discovered the colour-switch crash in translated Chrome. Codex assisted with diagnosis, the markup fix and verification. The colour label is now wrapped in a span, and size labels use a span when available and retain the strike-through element when unavailable. React can insert the selected checkmark against a button child element even if Chrome replaces text inside it. The fix keeps translation available and preserves the existing UI, accessibility and state model. [Defect and verification evidence](TEST_REPORT.md#stage-06--dev-001-browser-translation)
+
+## Stages 06–07 — Follow-up fixes and security updates
+
+- DEV-002 and DEV-005 keep the shared Redux-derived totals. The complete cart link label uses one keyed element. React replaces that element when the label changes, so delayed translation of the old label cannot overwrite current text. The discount amount and minus sign also render as one string.
+- The supplied query functions read local fixtures with timers, so Query runs them even when the browser reports offline. Requests that reject still reach the existing retry UI and do not overwrite saved lines.
+- DEV-003 uses a local ICO file served from the existing public assets directory.
+- DEV-004 updates React Router DOM to 7.18.7, Vite to 7.3.8 and Vitest to 4.1.12. The lock resolves esbuild 0.28.2 within Vite's supported range. Node, React and the other direct pins stay on the existing versions. [Final audit](TEST_REPORT.md#stages-0607--final-remediation-and-qa)
+- Long browser-like integration tests use a 10-second test budget after two flows exceeded the 5-second runner default under contention. The 3-second DOM wait for individual assertions remains in effect.

@@ -4,16 +4,16 @@ The [requirements matrix](REQUIREMENTS.md) identifies employer obligations and a
 
 ## Dependencies and migration
 
-Approved exact pins. Earlier manifest checks covered published compatibility declarations for the pinned versions. Package resolution, transitive engines, installed behavior and audit results require a fresh lock and installation on Node 24.11.1.
+Exact pins, including the targeted Stage 06–07 security updates for React Router DOM, Vite and Vitest. [Decision register](DECISIONS.md)
 
 | Technology and pin | Purpose | Published compatibility relevant here |
 |---|---|---|
 | react / react-dom 18.3.1 | Components, JSX and createRoot in StrictMode. Plain JavaScript keeps the starter language. | DOM requires React ^18.3.1 |
-| react-router-dom 7.9.6 | Declarative browser routes, links and search parameters | React/DOM >=18, Node >=20 |
+| react-router-dom 7.18.7 | Declarative browser routes, links and search parameters | React/DOM >=18, Node >=20 |
 | @reduxjs/toolkit 2.11.0 / react-redux 9.2.0 | Small shared cart reducer, provider and subscriptions | Both accept React 18. Toolkit accepts React Redux 9. Binding accepts Redux 5. |
 | @tanstack/react-query 5.90.10 | Share asynchronous API results, pending/error status and retries | React 18 or 19 |
-| vite 7.3.1 | Development server, production bundling and built-in CSS Modules for scoped styles | Node ^20.19 or >=22.12 |
-| vitest 4.0.18 | Same transform pipeline for unit and DOM tests | Node 24 accepted, Vite ^6 or ^7 |
+| vite 7.3.8 | Development server, production bundling and built-in CSS Modules for scoped styles | Node ^20.19 or >=22.12 |
+| vitest 4.1.12 | Same transform pipeline for unit and DOM tests | Node 24 accepted, Vite 7 supported |
 | @testing-library/react 16.3.0 | Assert rendered controls through user-facing roles | React/DOM 18 or 19, DOM testing library ^10, Node >=18 |
 | eslint 9.39.1 / prettier 3.6.2 | Catch JS mistakes and standardize formatting independently | ESLint accepts Node >=21.1, Prettier >=14 |
 | npm 11.7.0 | Retain baseline package manager and reproducible lockfile | Historically observed with target Node |

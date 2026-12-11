@@ -1830,3 +1830,247 @@ Return a concise report explaining:
 
 Stop and wait for developer review.
 ~~~~
+
+## S06-07 — Accelerated defect remediation and adversarial QA
+
+Developer reports: DEV-002 and DEV-005. The developer personally verified DEV-001. Codex performed the follow-up investigation, implementation and QA. Associated commits are identified in the verification record.
+
+Exact user message, including Markdown escapes:
+
+~~~~text
+\# Accelerated Stages 06 and 07 — Defect Remediation and Adversarial QA\
+\
+\## Objective\
+\
+Act as a senior React developer, adversarial QA engineer and application security reviewer.\
+\
+The submission deadline is within one hour, and remaining Codex usage is limited.\
+\
+Prioritize finding and fixing genuine defects efficiently. Do not assume the application works simply because existing automated tests pass.\
+\
+Read AGENTS.md and consult existing specifications and verification records as needed. Do not repeat completed planning work.\
+\
+\## Execution Rules\
+\
+\- Preserve the original starter repository and API.\
+\- Preserve the initial AI-generated root commit.\
+\- Archive this exact prompt.\
+\- Work autonomously through investigation, remediation and verification.\
+\- Avoid unnecessary clarification requests, lengthy reports and repeated repository-wide scans.\
+\- Reuse existing tests, tooling and browser sessions.\
+\- Do not redesign or refactor working features unnecessarily.\
+\- Prioritize mandatory requirements and submission readiness.\
+\- Do not push to GitHub.\
+\
+\## Phase 1 — Resolve Known Defects\
+\
+\### DEV-001 — Colour selection crash\
+\
+The developer has personally verified the existing fix.\
+\
+Review the pending changes and create a separate commit containing the fix, regression test and supporting documentation.\
+\
+Accurately attribute discovery to the developer and implementation to AI assistance.\
+\
+\### DEV-002 — Header cart total not updating\
+\
+The developer observed that changing an item's quantity on the cart page does not immediately update the total displayed in the navigation header.\
+\
+Investigate and reproduce with Chrome translation both enabled and disabled.\
+\
+Inspect Redux subscriptions, selectors, derived totals, query state and dynamic text rendering.\
+\
+Identify and fix the actual root cause.\
+\
+Verify that the header quantity and payable total immediately reflect additions, quantity changes, removals and promotional code changes without requiring refresh.\
+\
+\### DEV-005 — Cart stuck loading after refresh\
+\
+The developer observed that ordinary and hard refreshes can leave the navigation displaying "cart.loading..." indefinitely.\
+\
+Investigate initialization, query lifecycle, persisted-cart hydration, reconciliation, loading-state conditions and translation-related rendering.\
+\
+Test normal refresh, hard refresh, direct cart navigation and reopening the application with persisted cart contents.\
+\
+Ensure successful API requests resolve the loading state, failed requests provide recoverable error states, and saved cart contents are not lost.\
+\
+Add focused regression tests for both defects.\
+\
+\### DEV-003 — Favicon 404\
+\
+Resolve the missing favicon using a minimal appropriate local asset. Do not introduce external dependencies.\
+\
+\### DEV-004 — Dependency vulnerabilities\
+\
+Review the existing audit findings.\
+\
+Investigate compatible patched versions for affected dependencies, prioritizing production vulnerabilities and critical development vulnerabilities.\
+\
+Apply targeted updates where safe.\
+\
+Do not use npm audit fix --force.\
+\
+Verify compatibility and record unresolved findings accurately.\
+\
+\## Phase 2 — Adversarial Application Audit\
+\
+Approach the application as a skeptical employer evaluating a middle-level React developer.\
+\
+Actively attempt to break the application rather than merely demonstrating happy paths.\
+\
+Use the visible browser and actual application behavior as primary evidence. Supplement browser testing with targeted source inspection and automated tests.\
+\
+Prioritize the following attack surfaces:\
+\
+\### Catalogue\
+\
+\- Combined search, filtering and sorting.\
+\- Empty and whitespace-only searches.\
+\- Rapid control changes.\
+\- Sold-out products and unavailable cheapest colours.\
+\- Repeated navigation between pages.\
+\
+\### Product Details\
+\
+\- Rapid colour, size and image changes.\
+\- Switching between compatible and incompatible sizes.\
+\- Completely unavailable products.\
+\- Single-image galleries.\
+\- Invalid product IDs.\
+\- Invalid, duplicated and unavailable URL parameters.\
+\- Browser Back and Forward.\
+\- Repeated add-to-cart actions.\
+\
+\### Cart\
+\
+\- Duplicate and distinct product combinations.\
+\- Rapid quantity changes.\
+\- Invalid quantity input.\
+\- Minimum quantity and removal.\
+\- Header and cart synchronization.\
+\- Ordinary refresh and hard refresh.\
+\- Direct navigation to the cart.\
+\- Empty cart transitions.\
+\- Corrupted and stale localStorage.\
+\- API loading and failure during cart restoration.\
+\
+\### Promotional Code\
+\
+\- Valid and invalid codes.\
+\- Repeated application.\
+\- Quantity changes after applying a discount.\
+\- Removing the code.\
+\- Persistence after refresh.\
+\- Emptying the cart.\
+\- Header and cart total consistency.\
+\
+\### Browser Translation\
+\
+\- Repeat critical product and cart interactions with Chrome translation enabled and disabled.\
+\- Inspect dynamic labels, cart badge, prices, quantities, discounts and conditional rendering.\
+\- Detect stale displayed values and reconciliation exceptions.\
+\- Do not disable translation globally or monkey-patch DOM methods.\
+\
+\### General UX\
+\
+\- Runtime errors and console warnings.\
+\- Broken images and links.\
+\- Loading states that never resolve.\
+\- Keyboard navigation.\
+\- Mobile overflow at approved breakpoints.\
+\- Unresponsive or misleading controls.\
+\
+\### Code Quality and Security\
+\
+Perform a focused review for:\
+\
+\- Incorrect state ownership.\
+\- Stale derived state.\
+\- API mutation.\
+\- Unsafe monetary arithmetic.\
+\- Unhandled promises.\
+\- Effect dependency problems.\
+\- Rendering loops.\
+\- Unsafe persistence handling.\
+\- Exposed secrets.\
+\- Unsafe HTML rendering.\
+\- Unnecessary dependencies.\
+\
+Do not spend time on speculative issues unsupported by evidence.\
+\
+\## Phase 3 — Remediation\
+\
+Classify findings as Critical, High, Medium or Low.\
+\
+Fix all reproducible Critical and High defects within scope.\
+\
+Fix Medium defects and straightforward Low defects where doing so is safe and efficient.\
+\
+For each confirmed defect:\
+\
+\- Record reproduction steps.\
+\- Identify the root cause.\
+\- Implement a minimal maintainable fix.\
+\- Add or update regression tests where appropriate.\
+\- Verify the corrected behavior.\
+\
+Do not introduce unrelated features or major architectural changes.\
+\
+Keep genuine subsequent changes in separate meaningful Git commits with accurate AI attribution.\
+\
+\## Phase 4 — Final Verification\
+\
+Run one complete final verification pass after remediation:\
+\
+\- Clean lockfile installation if dependencies changed.\
+\- ESLint.\
+\- Prettier verification.\
+\- Complete automated test suite.\
+\- Production build.\
+\- Dependency audit.\
+\- Visible production-preview browser verification.\
+\- Console error inspection.\
+\
+Verify all mandatory requirements and both optional features against the original assignment.\
+\
+Prioritize repeated cart refresh, immediate header synchronization and translated-browser interactions.\
+\
+Never report an unexecuted check as passed.\
+\
+\## Phase 5 — Submission Readiness\
+\
+Update the existing test report, decision register, implementation plan, prompt archive and README where necessary.\
+\
+Preserve the initial AI-generated commit and subsequent accurately attributed commits.\
+\
+Verify:\
+\
+\- Original API unchanged.\
+\- Starter repository unchanged.\
+\- No secrets or unnecessary files committed.\
+\- Working tree clean.\
+\- Setup instructions accurate.\
+\- Employer requirements satisfied.\
+\- AI provenance complete.\
+\- GitHub remote correct.\
+\
+Do not push.\
+\
+\## Final Report\
+\
+Return a concise submission-readiness report containing:\
+\
+1\. Known defect resolutions.\
+2\. Confirmed adversarial audit findings and their resolutions.\
+3\. Remaining defects and limitations.\
+4\. Final test, lint, build and audit results.\
+5\. Actual visible browser verification results.\
+6\. Mandatory and optional requirements coverage.\
+7\. Git commit history and working-tree status.\
+8\. Submission readiness: READY or NOT READY.\
+9\. Any essential manual checks remaining for the developer.\
+\
+Prioritize execution over narration. Avoid lengthy intermediate summaries. Do not repeat existing documentation in the final report.\
+\
+If a genuine blocker prevents completion, report it immediately. Otherwise, complete the entire remediation and verification pass autonomously.
+~~~~
